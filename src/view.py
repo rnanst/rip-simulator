@@ -1,4 +1,4 @@
-from network import Network
+from models import Network
 from rip_protocol import RIPProtocol
 
 
