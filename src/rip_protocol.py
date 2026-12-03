@@ -168,6 +168,7 @@ class RIPProtocol:
         print(f"\nEnlace {a} <-> {b} desativado.")
 
     def restore_link(self, a: str, b: str) -> None:
+        a, b = a.strip().upper(), b.strip().upper()
         self.network.set_link(a, b, True)
         print(f"\nEnlace {a} <-> {b} restaurado.")
 
