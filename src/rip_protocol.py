@@ -54,8 +54,13 @@ class RIPProtocol:
 
         for router_name, router in self.network.routers.items():
             for destination, route in old_tables[router_name].items():
-                if route.next_hop is None:
-                    new_tables[router_name][destination] = Route(destination, None, 0)
+                # Only the local network is a direct route with metric 0.
+                # Other entries without a next hop are invalidated routes and
+                # must keep their metric (INFINITY) instead of becoming direct.
+                if route.next_hop is None and destination != router.network:
+                    new_tables[router_name][destination] = Route(
+                        destination, None, route.metric
+                    )
 
             for neighbor_name in self.network.active_neighbors(router_name):
                 neighbor = self.network.routers[neighbor_name]
