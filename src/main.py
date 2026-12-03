@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 
 import sys
+from io import TextIOWrapper
 
 from view import main
 
 
 def _configure_encoding() -> None:
     for stream in (sys.stdout, sys.stderr):
-        if hasattr(stream, "reconfigure"):
+        if isinstance(stream, TextIOWrapper):
             stream.reconfigure(encoding="utf-8")
 
 
