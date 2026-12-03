@@ -26,13 +26,17 @@ Simulação didática do RIP (Routing Information Protocol), organizada em módu
 Com Python 3 instalado, execute no terminal:
 
 ```bash
-./src/main.py
+python src/main.py
 ```
 
-Também é possível iniciar o programa explicitamente com o interpretador:
+Em sistemas Unix e macOS, o arquivo possui shebang e permissão de execução, então também funciona:
 
 ```bash
+./src/main.py
+# ou
 python3 ./src/main.py
 ```
+
+No Windows, use `python` em vez de `./src/main.py`: o sistema não interpreta o shebang e o arquivo não é executável diretamente.
 
 O programa apresenta um menu interativo para cadastrar a topologia, executar a simulação RIP e consultar as tabelas de roteamento.
