@@ -19,6 +19,14 @@ class RIPProtocol:
                 router.network: Route(router.network, None, 0)
             }
 
+    def initialize_missing_tables(self) -> None:
+        """Initialize only routers added after the last table initialization."""
+        for router in self.network.routers.values():
+            if not router.routing_table:
+                router.routing_table = {
+                    router.network: Route(router.network, None, 0)
+                }
+
     def _advertised_vector(self, sender: Router, receiver_name: str) -> Dict[str, int]:
         vector: Dict[str, int] = {}
         for destination, route in sender.routing_table.items():
@@ -121,8 +129,7 @@ class RIPProtocol:
             print("Cadastre roteadores antes de executar o RIP.")
             return False
 
-        if not any(r.routing_table for r in self.network.routers.values()):
-            self.initialize_tables()
+        self.initialize_missing_tables()
 
         print("\n========== SIMULAÇÃO RIP ==========")
         for _ in range(max_rounds):
